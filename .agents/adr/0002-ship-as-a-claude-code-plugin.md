@@ -51,3 +51,13 @@ On Codex 0.161.0, the `@mattpocock` marketplace install loads the promoted model
 `@mattpocock` is now the lead route on Codex, Copilot and VS Code, at the cost of a one-time opt-in on Copilot. Claude Code stays on `claude-plugins-official`, as in the 2026-08-05 update, because it auto-updates by default and needs no `marketplace add`.
 
 The version invariant above now applies to every managed route. `npm run version` already keeps it by running `scripts/sync-plugin-version.mjs`. `marketplace.json` has no `version` field, so it can't drift.
+
+## Fork decision, 2026-12-17
+
+Claude Code and Codex subscribe to the Git ref `plugin` in `Nulfrog/skills`. The Check workflow validates the promoted set and publishes a standalone marketplace for the latest passing `main` tip. Each snapshot records its source commit and appends the workflow run number to the upstream plugin version. A rerun of the same build produces the same tree. Concurrent jobs serialize, and a superseded commit cannot roll back the published branch.
+
+The generated branch contains the two manifests, README, license and promoted skill directories. Only the publication job has write access. Pull requests build and validate the package without publishing. To recover from a failed publish, rerun the latest Check workflow on `main`. To undo a bad skill change, revert it on `main` and let the next build publish it.
+
+### Considered options
+
+Keeping the upstream version on every installed copy delayed fork changes until upstream released. Bumping versions on `main` would create conflicts on upstream merges. Generating the version on the distribution branch preserves the source version invariant and lets both clients use their own update mechanisms.

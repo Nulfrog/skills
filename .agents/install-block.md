@@ -6,18 +6,18 @@ One install story, one wording. `README.md`, `.changeset/*`, and every page unde
 
 Lead with installs that update themselves. Fall back to skills.sh, labelled "manual updates", only for agents that have no such install. Call a route managed only if it updates without the user running a command. Put any one-time opt-in beside its install command. Never promise "instant".
 
-This fork is **not** listed in Claude Code's official marketplace; that listing (`mattpocock-skills`, sourced from `anthropics/claude-plugins-official`) ships upstream's set. Every managed route, Claude Code included, installs from this repo's own marketplace, `nulfrog`, declared in `.claude-plugin/marketplace.json` and `plugin.json`, so it has to be added before the plugin can be installed. Those routes reinstall only when the `version` in `plugin.json` changes. This fork cuts no releases of its own (see `CLAUDE.md`): the field changes only when an upstream merge brings in upstream's new version, so users get the fork's changes with the next upstream release merged after them, not when they land on `main`.
+This fork uses its own marketplace, `nulfrog`. Claude Code and Codex use the generated `plugin` branch. Each successful build of the latest `main` publishes the promoted skills with a distinct version. The source version on `main` still follows upstream. The Copilot and VS Code commands below track the default branch, where version changes arrive with upstream releases.
 
 | Agent         | Route                            | Updates itself?                                                  |
 | ------------- | -------------------------------- | ---------------------------------------------------------------- |
-| Claude Code   | `@nulfrog` marketplace           | Yes, once the marketplace is added                               |
-| Codex         | `@nulfrog` marketplace           | Yes, at startup, by default                                      |
+| Claude Code   | `@nulfrog` marketplace           | Yes, after enabling auto-update for the marketplace               |
+| Codex         | `@nulfrog` marketplace           | Yes, at startup. Opt in to checks on listing plugins too          |
 | Copilot CLI   | `@nulfrog` marketplace           | Yes, after a one-time `autoUpdate: true`                         |
 | VS Code       | Chat: Install Plugin From Source | Yes, daily, by default                                           |
 | Gemini CLI    | `gemini skills install` (copies) | No. A Gemini extension would need a flat `skills/<name>/` layout |
 | Everyone else | skills.sh                        | No. Run `npx skills update`, and re-run `add` for new skills     |
 
-Sources (2026-10-08, checked upstream against `@mattpocock`; the `@nulfrog` routes use the same manifests): Codex `core-plugins/src/manager.rs`; Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
+See [Claude Code marketplace updates](https://code.claude.com/docs/en/plugins/host-marketplace#turn-on-auto-update), [Codex startup checks](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/core-plugins/src/manager.rs#L3212-L3286), [Codex marketplace settings](https://github.com/openai/codex/blob/rust-v0.177.4/codex-rs/core/config.schema.json), Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference); VS Code `pluginAutoUpdate.ts`; Gemini `skillLoader.ts`.
 
 Nobody has run Auggie, Droid, Qwen or Goose against this repo, so they stay on skills.sh until someone does.
 
@@ -26,18 +26,23 @@ Nobody has run Auggie, Droid, Qwen or Goose against this repo, so they stay on s
 <canonical-block name="claude-code">
 
 ```bash
-claude plugin marketplace add Nulfrog/skills
+claude plugin marketplace add Nulfrog/skills#plugin
 claude plugin install nulfrog-skills@nulfrog
 ```
 
 Or, from inside a session:
 
 ```
-/plugin marketplace add Nulfrog/skills
+/plugin marketplace add Nulfrog/skills#plugin
 /plugin install nulfrog-skills@nulfrog
 ```
 
-This fork ships its own marketplace, so add it first; after that, updates arrive automatically.
+Once, open `/plugin` in Claude Code, select **Marketplaces → nulfrog** and turn on **Auto-update**. Claude checks in the background during interactive sessions. New sessions pick up downloaded updates. To refresh manually, run both commands in order.
+
+```bash
+claude plugin marketplace update nulfrog
+claude plugin update nulfrog-skills@nulfrog
+```
 
 </canonical-block>
 
@@ -46,11 +51,11 @@ This fork ships its own marketplace, so add it first; after that, updates arrive
 <canonical-block name="codex">
 
 ```bash
-codex plugin marketplace add Nulfrog/skills
+codex plugin marketplace add Nulfrog/skills --ref plugin
 codex plugin add nulfrog-skills@nulfrog
 ```
 
-Updates itself at startup.
+Codex checks Git marketplaces at startup. To also check when listing plugins, set `auto_update = true` in the existing `[marketplaces.nulfrog]` section of `~/.codex/config.toml`. To refresh manually, run `codex plugin marketplace upgrade nulfrog`.
 
 </canonical-block>
 

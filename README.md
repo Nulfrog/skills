@@ -24,7 +24,7 @@ If you want to keep up with changes to these skills, and any new ones I create, 
 
 ## Installation (30-second setup)
 
-A plugin updates itself. [skills.sh](https://skills.sh/Nulfrog/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
+Claude Code and Codex can update the plugin automatically from the `plugin` branch after each successful build of `main`. [skills.sh](https://skills.sh/Nulfrog/skills) copies editable files into your project, and you update them by hand. Pick one per agent, because installing both gives you every skill twice.
 
 ### 1. Get the skills
 
@@ -32,18 +32,23 @@ A plugin updates itself. [skills.sh](https://skills.sh/Nulfrog/skills) copies ed
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugin marketplace add Nulfrog/skills
+claude plugin marketplace add Nulfrog/skills#plugin
 claude plugin install nulfrog-skills@nulfrog
 ```
 
 Or, from inside a session:
 
 ```
-/plugin marketplace add Nulfrog/skills
+/plugin marketplace add Nulfrog/skills#plugin
 /plugin install nulfrog-skills@nulfrog
 ```
 
-This fork ships its own marketplace, so add it first; after that, updates arrive automatically.
+Once, open `/plugin` in Claude Code, select **Marketplaces → nulfrog** and turn on **Auto-update**. Claude checks in the background during interactive sessions. New sessions pick up downloaded updates. To refresh manually, run both commands in order.
+
+```bash
+claude plugin marketplace update nulfrog
+claude plugin update nulfrog-skills@nulfrog
+```
 
 </details>
 
@@ -51,11 +56,11 @@ This fork ships its own marketplace, so add it first; after that, updates arrive
 <summary><strong>Codex</strong></summary>
 
 ```bash
-codex plugin marketplace add Nulfrog/skills
+codex plugin marketplace add Nulfrog/skills --ref plugin
 codex plugin add nulfrog-skills@nulfrog
 ```
 
-Updates itself at startup.
+Codex checks Git marketplaces at startup. To also check when listing plugins, set `auto_update = true` in the existing `[marketplaces.nulfrog]` section of `~/.codex/config.toml`. To refresh manually, run `codex plugin marketplace upgrade nulfrog`.
 
 </details>
 
@@ -103,6 +108,8 @@ npx skills@latest add Nulfrog/skills -a <agent>  # cursor, opencode, devin, wind
 When the installer asks which skills to take, include both `setup-matt-pocock-skills` and `setup-nulfrog-skills`. To update, run `npx skills@latest update`, and re-run `add` to pick up new skills.
 
 </details>
+
+If you already use the `nulfrog` marketplace on `main`, switch its Git ref to `plugin` before updating. In T3 Code, use **Restart agent session** after a refresh to load the new skills.
 
 ### 2. Run `/setup-matt-pocock-skills`
 
