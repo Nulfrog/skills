@@ -279,3 +279,4 @@ General workflow tools, not code-specific.
 - **[grilling](./skills/productivity/grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved. The reusable interview primitive behind `grill-me`, `grill-with-docs`, `triage`, `wayfinder` and `improve-codebase-architecture`.
 - **[orchestrate](./skills/productivity/orchestrate/SKILL.md)** keeps a session open for incoming tasks, reuses agents by area and tracks follow-ups.
 - **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+- **[writing-great-skills](./skills/productivity/writing-great-skills/SKILL.md)** turns a real request into a concise skill and checks when it should run and where it should stop.
