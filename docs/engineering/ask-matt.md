@@ -38,6 +38,8 @@ A grilling session, or a [wayfinder](https://aihero.dev/skills-wayfinder) ticket
 
 For repository setup, run [setup-matt-pocock-skills](https://aihero.dev/skills-setup-matt-pocock-skills), then [setup-nulfrog-skills](https://github.com/Nulfrog/skills/blob/main/skills/engineering/setup-nulfrog-skills/SKILL.md) to make `AGENTS.md` canonical, wire concise communication, and configure `spec` provenance.
 
+Under **Codebase health**, [tighten-test-suite](https://github.com/Nulfrog/skills/blob/main/skills/engineering/tighten-test-suite/SKILL.md) sits beside [improve-codebase-architecture](https://aihero.dev/skills-improve-codebase-architecture) to measure slow or bloated test suites, tighten harnesses and redundant tests, or split a fast local sanity check from full CI while proving every risk boundary still kills a mutant.
+
 ## The phase boundary
 
 The skill's other key idea is the **phase boundary**. A phase is a chunk of work inside a session (the [grilling](https://www.aihero.dev/ai-coding-dictionary/grilling), the implementation, the QA), and the boundary between two of them is the only place the question "what do I do with this context?" belongs. Mid-phase there is nothing to decide: continue, or split what is left into [subagents](https://www.aihero.dev/ai-coding-dictionary/subagent).

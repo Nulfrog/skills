@@ -10,6 +10,7 @@ Reachable only when you type them (Claude Code: `disable-model-invocation: true`
 - **[grill-with-docs](./grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+- **[tighten-test-suite](./tighten-test-suite/SKILL.md)**: Measure a test suite, tighten slow harnesses and redundant tests, and prove every risk boundary still kills a mutant.
 - **[setup-matt-pocock-skills](./setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo.
 - **[setup-nulfrog-skills](./setup-nulfrog-skills/SKILL.md)**: Apply Nulfrog's local setup conventions on top of `setup-matt-pocock-skills`: AGENTS.md as canonical, concise-communication wiring, and a `spec` provenance label. Run once, after the base setup.
 - **[to-spec](./to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker.

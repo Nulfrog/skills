@@ -60,6 +60,7 @@ A starting situation that generates work, then merges onto the main flow.
 Not feature work, just upkeep.
 
 - **`/improve-codebase-architecture`** runs whenever you have a spare moment to keep the codebase good for agents to operate in. It surfaces **deepening opportunities**; picking one _generates an idea_ you can take into the main flow at `/grill-with-docs`. It's the survey that finds the candidates; **`/codebase-design`** (below) is the bench you design the chosen one on.
+- **`/tighten-test-suite`** is the test-suite counterpart: reach for it when local tests slow down or bloat with overlapping cases. It defaults to an audit at a pinned base commit, then tightens harnesses, consolidates redundant tests, or splits a fast local sanity suite from full CI while proving every risk boundary still kills a mutant. For writing new behaviour test-first, use `/tdd`; for chasing a single stubborn flake or production leak, use `/diagnosing-bugs`.
 
 ## Vocabulary underneath
 
