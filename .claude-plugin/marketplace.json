@@ -1,0 +1,23 @@
+{
+  "name": "nulfrog",
+  "owner": {
+    "name": "Nulfrog",
+    "url": "https://github.com/Nulfrog"
+  },
+  "description": "Nulfrog's customized fork of Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "plugins": [
+    {
+      "name": "nulfrog-skills",
+      "source": "./",
+      "description": "Nulfrog's customized fork of Matt Pocock's agent skills for real engineering.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "tdd",
+        "code-review",
+        "grilling"
+      ]
+    }
+  ]
+}

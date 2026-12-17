@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tighten Test Suite"
+  short_description: "Measure, tighten, and verify a test suite"
+policy:
+  allow_implicit_invocation: false

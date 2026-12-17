@@ -1,0 +1,4 @@
+interface:
+  display_name: "Session Orchestrator"
+  short_description: "Delegate incoming tasks and track follow-ups by area"
+  default_prompt: "Use $orchestrate to start a session, delegate each task by area, and track my follow-ups."
