@@ -19,3 +19,4 @@ Model- or user-reachable (rich trigger phrasing so the model can reach for them)
 - **[grilling](./grilling/SKILL.md)**: Interview the user relentlessly about a plan, decision, or idea until every branch of the design tree is resolved.
 - **[orchestrate](./orchestrate/SKILL.md)** keeps a session open for incoming tasks, reuses agents by area and tracks follow-ups.
 - **[writing-for-agents](./writing-for-agents/SKILL.md)**: Writing documents for agents: skills, AGENTS.md/CLAUDE.md, and any doc an agent reaches by a pointer.
+- **[writing-great-skills](./writing-great-skills/SKILL.md)** turns a real request into a concise skill and checks when it should run and where it should stop.
