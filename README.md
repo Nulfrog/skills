@@ -232,6 +232,7 @@ Skills I use daily for code work.
 - **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**: Grilling session that also builds your project's domain model, sharpening terminology and updating `GLOSSARY.md` and ADRs inline.
 - **[triage](./skills/engineering/triage/SKILL.md)**: Move issues through a state machine of triage roles.
 - **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+- **[tighten-test-suite](./skills/engineering/tighten-test-suite/SKILL.md)**: Measure a test suite, tighten slow harnesses and redundant tests, and prove every risk boundary still kills a mutant.
 - **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**: Configure this repo for the engineering skills (issue tracker, triage labels, domain doc layout). Run once per repo before using the other engineering skills.
 - **[setup-nulfrog-skills](./skills/engineering/setup-nulfrog-skills/SKILL.md)**: Apply Nulfrog's local setup conventions on top of `setup-matt-pocock-skills`: AGENTS.md as the canonical agent doc, concise-communication wiring, and a `spec` provenance label. Run once, after the base setup.
 - **[to-spec](./skills/engineering/to-spec/SKILL.md)**: Turn the current conversation into a spec and publish it to the issue tracker. No interview, just synthesizes what you've already discussed.
